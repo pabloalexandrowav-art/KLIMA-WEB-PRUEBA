@@ -1,0 +1,1964 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Klyma Digital — Agencia Web Potenciada con IA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:        #060402;
+      --dark:         #0C0805;
+      --dark2:        #130C07;
+      --dark3:        #1C1209;
+      --dark4:        #251810;
+      --coffee-deep:  #3A1F08;
+      --coffee:       #6B3D18;
+      --coffee-mid:   #9E5C28;
+      --coffee-light: #C47A30;
+      --caramel:      #D9974A;
+      --cream:        #EDD5A8;
+      --white:        #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom cursor */
+    .cursor {
+      width: 10px; height: 10px;
+      background: var(--coffee-light);
+      border-radius: 50%;
+      position: fixed;
+      top: 0; left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s;
+    }
+    .cursor-follower {
+      width: 36px; height: 36px;
+      border: 1px solid rgba(196, 122, 48, 0.4);
+      border-radius: 50%;
+      position: fixed;
+      top: 0; left: 0;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: all 0.15s ease;
+    }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--dark); }
+    ::-webkit-scrollbar-thumb { background: var(--coffee-light); border-radius: 2px; }
+
+    /* ===================== NAVBAR ===================== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 1.75rem 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.4s ease;
+    }
+
+    nav.scrolled {
+      background: rgba(6, 4, 2, 0.92);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      padding: 1rem 4rem;
+      border-bottom: 1px solid rgba(196, 122, 48, 0.12);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: baseline;
+      gap: 0.35rem;
+      text-decoration: none;
+    }
+
+    .nav-logo-klyma {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--coffee-light);
+    }
+
+    .nav-logo-digital {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.35em;
+      color: rgba(255,255,255,0.45);
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      transition: color 0.3s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0; right: 0;
+      height: 1px;
+      background: var(--coffee-light);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    .nav-cta {
+      background: var(--coffee-light) !important;
+      color: var(--black) !important;
+      padding: 0.625rem 1.5rem !important;
+      border-radius: 6px !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.02em !important;
+      transition: background 0.3s, transform 0.2s, box-shadow 0.3s !important;
+    }
+
+    .nav-cta::after { display: none !important; }
+
+    .nav-cta:hover {
+      background: var(--caramel) !important;
+      transform: translateY(-2px) !important;
+      box-shadow: 0 6px 24px rgba(196, 122, 48, 0.35) !important;
+    }
+
+    /* ===================== HERO ===================== */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 700px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    #hero-canvas {
+      position: absolute;
+      inset: 0;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(58, 31, 8, 0.5), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 950px;
+      padding: 0 2rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(196, 122, 48, 0.08);
+      border: 1px solid rgba(196, 122, 48, 0.25);
+      padding: 0.45rem 1.25rem;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--caramel);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+    }
+
+    .badge-dot {
+      width: 6px; height: 6px;
+      background: var(--coffee-light);
+      border-radius: 50%;
+      animation: blink 2s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    /* Hero Logo SVG */
+    .hero-logo {
+      margin-bottom: 2rem;
+      opacity: 0;
+    }
+
+    .hero-tagline {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.8rem, 6.5vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      margin-bottom: 1.75rem;
+      opacity: 0;
+    }
+
+    .hero-tagline .grad {
+      background: linear-gradient(135deg, var(--coffee-light) 0%, var(--caramel) 50%, var(--cream) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: rgba(255, 255, 255, 0.55);
+      line-height: 1.75;
+      max-width: 580px;
+      margin: 0 auto 2.75rem;
+      opacity: 0;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+    }
+
+    .btn-primary {
+      background: var(--coffee-light);
+      color: var(--black);
+      padding: 0.9rem 2rem;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary:hover {
+      background: var(--caramel);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 35px rgba(196, 122, 48, 0.35);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--white);
+      padding: 0.9rem 2rem;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      transition: all 0.3s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--coffee-light);
+      color: var(--coffee-light);
+      transform: translateY(-3px);
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+      opacity: 0;
+    }
+
+    .scroll-hint span {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(to bottom, rgba(196,122,48,0.7), transparent);
+      animation: scrollDown 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollDown {
+      0% { transform: scaleY(0); transform-origin: top; }
+      50% { transform: scaleY(1); transform-origin: top; }
+      51% { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    /* ===================== TICKER ===================== */
+    .ticker-wrap {
+      background: var(--dark3);
+      border-top: 1px solid rgba(196, 122, 48, 0.15);
+      border-bottom: 1px solid rgba(196, 122, 48, 0.15);
+      padding: 1rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .ticker-track {
+      display: inline-flex;
+      animation: ticker 30s linear infinite;
+    }
+
+    .ticker-item {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(196, 122, 48, 0.8);
+      padding: 0 2rem;
+    }
+
+    .ticker-sep {
+      color: rgba(196, 122, 48, 0.4);
+      font-size: 0.5rem;
+    }
+
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ===================== SHARED ===================== */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2.5rem;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--coffee-light);
+      margin-bottom: 1.25rem;
+    }
+
+    .h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.2rem, 4vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+
+    .h2 .accent { color: var(--coffee-light); }
+
+    .lead {
+      color: rgba(255,255,255,0.55);
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      max-width: 580px;
+    }
+
+    /* reveal states */
+    .rv   { opacity: 0; transform: translateY(28px); }
+    .rv-l { opacity: 0; transform: translateX(-36px); }
+    .rv-r { opacity: 0; transform: translateX(36px); }
+
+    /* ===================== STATS ===================== */
+    #stats {
+      padding: 5rem 0;
+      background: var(--dark2);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: rgba(196, 122, 48, 0.08);
+    }
+
+    .stat-card {
+      background: var(--dark2);
+      padding: 3.5rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.4s;
+    }
+
+    .stat-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 2px;
+      background: var(--coffee-light);
+      transition: width 0.5s ease;
+    }
+
+    .stat-card:hover { background: var(--dark3); }
+    .stat-card:hover::after { width: 60%; }
+
+    .stat-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 3.75rem;
+      font-weight: 700;
+      color: var(--coffee-light);
+      line-height: 1;
+      margin-bottom: 0.6rem;
+      letter-spacing: -0.02em;
+    }
+
+    .stat-lbl {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    /* ===================== SERVICES ===================== */
+    #services {
+      padding: 8rem 0;
+      background: var(--dark);
+    }
+
+    .services-header {
+      margin-bottom: 4.5rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5px;
+      background: rgba(196,122,48,0.06);
+    }
+
+    .svc-card {
+      background: var(--dark);
+      padding: 3.5rem 3rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.35s;
+      border: 1px solid transparent;
+    }
+
+    .svc-card:hover {
+      background: var(--dark2);
+      border-color: rgba(196, 122, 48, 0.18);
+    }
+
+    .svc-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(196,122,48,0.04), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.35s;
+    }
+
+    .svc-card:hover::before { opacity: 1; }
+
+    .svc-num {
+      position: absolute;
+      top: 2rem; right: 2.5rem;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 5rem;
+      font-weight: 800;
+      color: rgba(196,122,48,0.05);
+      line-height: 1;
+      user-select: none;
+    }
+
+    .svc-icon {
+      width: 58px; height: 58px;
+      background: rgba(196,122,48,0.08);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 1.75rem;
+      transition: background 0.35s, transform 0.35s;
+    }
+
+    .svc-card:hover .svc-icon {
+      background: rgba(196,122,48,0.15);
+      transform: scale(1.05);
+    }
+
+    .svc-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 0.875rem;
+      letter-spacing: -0.01em;
+    }
+
+    .svc-desc {
+      color: rgba(255,255,255,0.5);
+      font-size: 0.9375rem;
+      line-height: 1.75;
+    }
+
+    .svc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 1.5rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--coffee-light);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      opacity: 0;
+      transform: translateX(-8px);
+      transition: opacity 0.35s, transform 0.35s, color 0.3s;
+    }
+
+    .svc-card:hover .svc-link {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .svc-link:hover { color: var(--caramel); }
+
+    /* ===================== PROCESS ===================== */
+    #process {
+      padding: 8rem 0;
+      background: var(--dark2);
+    }
+
+    .process-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .process-header {
+      position: sticky;
+      top: 8rem;
+    }
+
+    .process-timeline {
+      position: relative;
+      padding-left: 4rem;
+    }
+
+    .process-line {
+      position: absolute;
+      left: 1.25rem; top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--coffee-deep) 10%, var(--coffee) 50%, var(--coffee-deep) 90%, transparent);
+    }
+
+    .step {
+      position: relative;
+      margin-bottom: 3.5rem;
+    }
+
+    .step:last-child { margin-bottom: 0; }
+
+    .step-dot {
+      position: absolute;
+      left: -4rem;
+      top: 0.25rem;
+      width: 2.5rem; height: 2.5rem;
+      background: var(--dark3);
+      border: 1.5px solid var(--coffee-deep);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--coffee-light);
+      transition: border-color 0.3s, background 0.3s;
+      z-index: 1;
+    }
+
+    .step:hover .step-dot {
+      border-color: var(--coffee-light);
+      background: rgba(196,122,48,0.12);
+    }
+
+    .step-day {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--coffee-light);
+      margin-bottom: 0.4rem;
+    }
+
+    .step-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .step-desc {
+      color: rgba(255,255,255,0.5);
+      font-size: 0.9375rem;
+      line-height: 1.7;
+    }
+
+    /* ===================== WHY ===================== */
+    #why {
+      padding: 8rem 0;
+      background: var(--dark);
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .why-features {
+      margin-top: 3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    .why-feat {
+      display: flex;
+      gap: 1.25rem;
+      align-items: flex-start;
+      padding: 1.5rem;
+      border: 1px solid rgba(196,122,48,0.06);
+      border-radius: 12px;
+      transition: border-color 0.3s, background 0.3s;
+    }
+
+    .why-feat:hover {
+      border-color: rgba(196,122,48,0.2);
+      background: rgba(196,122,48,0.03);
+    }
+
+    .why-feat-icon {
+      width: 46px; height: 46px;
+      min-width: 46px;
+      background: rgba(196,122,48,0.1);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      transition: background 0.3s;
+    }
+
+    .why-feat:hover .why-feat-icon { background: rgba(196,122,48,0.18); }
+
+    .why-feat-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      font-size: 1.0625rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .why-feat-desc {
+      color: rgba(255,255,255,0.5);
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+
+    /* Floating visual */
+    .why-visual {
+      position: relative;
+      height: 480px;
+    }
+
+    .vis-center {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--dark2);
+      border: 1px solid rgba(196,122,48,0.2);
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      width: 230px;
+      text-align: center;
+    }
+
+    .vis-center-icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
+
+    .vis-metric {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--coffee-light);
+      line-height: 1;
+    }
+
+    .vis-label {
+      color: rgba(255,255,255,0.4);
+      font-size: 0.825rem;
+      margin-top: 0.35rem;
+    }
+
+    .vis-chip {
+      position: absolute;
+      background: var(--dark3);
+      border: 1px solid rgba(196,122,48,0.14);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      white-space: nowrap;
+    }
+
+    .vis-chip-metric {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--coffee-light);
+    }
+
+    .vis-chip-label {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* ===================== PORTFOLIO ===================== */
+    #portfolio {
+      padding: 8rem 0;
+      background: var(--dark2);
+    }
+
+    .port-header {
+      margin-bottom: 3.5rem;
+    }
+
+    .port-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .port-card {
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 4/3;
+      cursor: pointer;
+    }
+
+    .port-card .bg {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.5s ease;
+    }
+
+    .port-card:hover .bg { transform: scale(1.06); }
+
+    .port-card:nth-child(1) .bg { background: linear-gradient(135deg, #1c0a00 0%, #4d2506 100%); }
+    .port-card:nth-child(2) .bg { background: linear-gradient(135deg, #060d1a 0%, #0e2d3d 100%); }
+    .port-card:nth-child(3) .bg { background: linear-gradient(135deg, #0d0025 0%, #2a0a40 100%); }
+    .port-card:nth-child(4) .bg { background: linear-gradient(135deg, #001a0a 0%, #0a3520 100%); }
+    .port-card:nth-child(5) .bg { background: linear-gradient(135deg, #1a1200 0%, #3d2c00 100%); }
+    .port-card:nth-child(6) .bg { background: linear-gradient(135deg, #00101a 0%, #003a4d 100%); }
+
+    .port-emoji {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 3.5rem;
+      opacity: 0.12;
+      transition: opacity 0.4s, transform 0.4s;
+    }
+
+    .port-card:hover .port-emoji {
+      opacity: 0.2;
+      transform: translate(-50%, -55%) scale(1.1);
+    }
+
+    .port-info {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(6,4,2,0.95) 0%, rgba(6,4,2,0.2) 55%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.75rem;
+      transform: translateY(10px);
+      opacity: 0;
+      transition: all 0.4s ease;
+    }
+
+    .port-card:hover .port-info { opacity: 1; transform: translateY(0); }
+
+    .port-niche {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--coffee-light);
+      margin-bottom: 0.3rem;
+    }
+
+    .port-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .port-note {
+      text-align: center;
+      margin-top: 2.5rem;
+      color: rgba(255,255,255,0.25);
+      font-size: 0.8rem;
+    }
+
+    .port-note code { color: var(--coffee-light); font-family: monospace; }
+
+    /* ===================== TESTIMONIALS ===================== */
+    #testimonials {
+      padding: 8rem 0;
+      background: var(--dark);
+    }
+
+    .test-header {
+      text-align: center;
+      margin-bottom: 4.5rem;
+    }
+
+    .test-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .test-card {
+      background: var(--dark2);
+      border: 1px solid rgba(196,122,48,0.08);
+      border-radius: 18px;
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.35s, transform 0.35s;
+    }
+
+    .test-card:hover {
+      border-color: rgba(196,122,48,0.25);
+      transform: translateY(-5px);
+    }
+
+    .test-quote {
+      position: absolute;
+      top: 1.5rem; right: 2rem;
+      font-size: 7rem;
+      font-family: 'Space Grotesk', sans-serif;
+      color: rgba(196,122,48,0.06);
+      line-height: 1;
+      user-select: none;
+    }
+
+    .test-stars {
+      color: var(--coffee-light);
+      font-size: 0.875rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 1.25rem;
+    }
+
+    .test-text {
+      color: rgba(255,255,255,0.7);
+      font-size: 0.9375rem;
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+
+    .test-author {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .test-avatar {
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--coffee-deep), var(--coffee-mid));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--cream);
+      flex-shrink: 0;
+      border: 1px solid rgba(196,122,48,0.2);
+    }
+
+    .test-name {
+      font-weight: 600;
+      font-size: 0.9375rem;
+    }
+
+    .test-role {
+      color: rgba(255,255,255,0.38);
+      font-size: 0.8rem;
+    }
+
+    /* ===================== CTA ===================== */
+    #cta {
+      padding: 9rem 0;
+      background: var(--dark2);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-glow {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px; height: 400px;
+      background: radial-gradient(ellipse, rgba(58,31,8,0.5), transparent 70%);
+      pointer-events: none;
+    }
+
+    #cta .h2 { font-size: clamp(3rem, 6vw, 5rem); margin-bottom: 1.5rem; }
+
+    #cta .lead { margin: 0 auto 3rem; }
+
+    .cta-email {
+      margin-top: 2rem;
+      color: rgba(255,255,255,0.35);
+      font-size: 0.875rem;
+    }
+
+    .cta-email a { color: var(--coffee-light); text-decoration: none; }
+    .cta-email a:hover { color: var(--caramel); }
+
+    /* ===================== CONTACT ===================== */
+    #contact {
+      padding: 8rem 0;
+      background: var(--dark);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 6rem;
+      align-items: start;
+    }
+
+    .contact-info { padding-top: 0.5rem; }
+
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .contact-icon {
+      width: 46px; height: 46px;
+      background: rgba(196,122,48,0.09);
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      border: 1px solid rgba(196,122,48,0.1);
+    }
+
+    .contact-lbl {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.38);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-val {
+      font-size: 0.9375rem;
+      color: var(--white);
+    }
+
+    .contact-val a { color: var(--coffee-light); text-decoration: none; }
+    .contact-val a:hover { color: var(--caramel); }
+
+    /* Form */
+    .form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .form-group label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: var(--dark2);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 9px;
+      padding: 0.9rem 1rem;
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9375rem;
+      transition: border-color 0.3s, box-shadow 0.3s;
+      outline: none;
+      width: 100%;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: rgba(196,122,48,0.5);
+      box-shadow: 0 0 0 3px rgba(196,122,48,0.07);
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(255,255,255,0.2); }
+
+    .form-group select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23C47A30'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      cursor: pointer;
+    }
+
+    .form-group select option { background: #1C1209; }
+
+    .form-group textarea { min-height: 130px; resize: vertical; }
+
+    .btn-submit {
+      background: var(--coffee-light);
+      color: var(--black);
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 9px;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+      letter-spacing: 0.02em;
+      width: 100%;
+    }
+
+    .btn-submit:hover {
+      background: var(--caramel);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(196,122,48,0.3);
+    }
+
+    /* ===================== FOOTER ===================== */
+    footer {
+      background: var(--dark2);
+      border-top: 1px solid rgba(196,122,48,0.08);
+      padding: 3rem 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .foot-logo {
+      display: flex;
+      align-items: baseline;
+      gap: 0.3rem;
+      text-decoration: none;
+    }
+
+    .foot-klyma {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--coffee-light);
+      letter-spacing: 0.08em;
+    }
+
+    .foot-digital {
+      font-size: 0.6rem;
+      font-weight: 400;
+      letter-spacing: 0.32em;
+      color: rgba(255,255,255,0.25);
+      text-transform: uppercase;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .footer-links a {
+      color: rgba(255,255,255,0.35);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover { color: var(--coffee-light); }
+
+    .footer-copy {
+      color: rgba(255,255,255,0.22);
+      font-size: 0.8rem;
+    }
+
+    /* ===================== RESPONSIVE ===================== */
+    @media (max-width: 900px) {
+      nav { padding: 1.25rem 1.5rem; }
+      nav.scrolled { padding: 0.875rem 1.5rem; }
+      .nav-links { display: none; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .services-grid { grid-template-columns: 1fr; }
+      .process-wrap { grid-template-columns: 1fr; }
+      .process-header { position: static; }
+      .why-grid { grid-template-columns: 1fr; }
+      .why-visual { display: none; }
+      .port-grid { grid-template-columns: repeat(2, 1fr); }
+      .test-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; gap: 3.5rem; }
+      .footer-inner { flex-direction: column; gap: 1.5rem; text-align: center; }
+      .footer-links { flex-wrap: wrap; justify-content: center; }
+    }
+
+    @media (max-width: 520px) {
+      .port-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .hero-ctas { flex-direction: column; align-items: center; }
+      .container { padding: 0 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursor-follower"></div>
+
+<!-- ==================== NAVBAR ==================== -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    <span class="nav-logo-klyma">KLYMA</span>
+    <span class="nav-logo-digital">Digital</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Servicios</a></li>
+    <li><a href="#process">Proceso</a></li>
+    <li><a href="#portfolio">Proyectos</a></li>
+    <li><a href="#testimonials">Clientes</a></li>
+    <li><a href="#contact" class="nav-cta">Iniciar proyecto</a></li>
+  </ul>
+</nav>
+
+<!-- ==================== HERO ==================== -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Agencia Digital · Potenciada con IA
+    </div>
+
+    <!-- Logo SVG adaptado a paleta café-negro -->
+    <div class="hero-logo">
+      <svg viewBox="0 0 360 90" xmlns="http://www.w3.org/2000/svg" style="width:300px;height:auto;display:block;margin:0 auto;">
+        <defs>
+          <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%"   stop-color="#C47A30"/>
+            <stop offset="60%"  stop-color="#D9974A"/>
+            <stop offset="100%" stop-color="#EDD5A8"/>
+          </linearGradient>
+        </defs>
+        <!-- K -->
+        <rect x="0"  y="8"  width="10" height="64" fill="url(#logoGrad)" rx="1"/>
+        <path d="M10 40 L42 8" stroke="url(#logoGrad)" stroke-width="10" stroke-linecap="square" fill="none"/>
+        <path d="M10 40 L42 72" stroke="url(#logoGrad)" stroke-width="10" stroke-linecap="square" fill="none"/>
+        <!-- L -->
+        <rect x="54"  y="8"  width="10" height="64" fill="url(#logoGrad)" rx="1"/>
+        <rect x="54"  y="62" width="28" height="10" fill="url(#logoGrad)" rx="1"/>
+        <!-- Y -->
+        <path d="M98 8 L116 38" stroke="url(#logoGrad)" stroke-width="10" stroke-linecap="square" fill="none"/>
+        <path d="M134 8 L116 38" stroke="url(#logoGrad)" stroke-width="10" stroke-linecap="square" fill="none"/>
+        <rect x="111" y="38" width="10" height="34" fill="url(#logoGrad)" rx="1"/>
+        <!-- M -->
+        <rect x="148" y="8"  width="10" height="64" fill="url(#logoGrad)" rx="1"/>
+        <path d="M158 8 L177 44 L196 8" stroke="url(#logoGrad)" stroke-width="10" stroke-linecap="square" stroke-linejoin="miter" fill="none"/>
+        <rect x="196" y="8"  width="10" height="64" fill="url(#logoGrad)" rx="1"/>
+        <!-- A -->
+        <path d="M226 72 L248 8 L270 72" stroke="url(#logoGrad)" stroke-width="10" stroke-linecap="square" stroke-linejoin="miter" fill="none"/>
+        <rect x="234" y="42" width="28" height="8" fill="url(#logoGrad)" rx="1"/>
+        <!-- dot decorativo -->
+        <circle cx="291" cy="82" r="5" fill="#C47A30" opacity="0.9"/>
+        <!-- DIGITAL text -->
+        <text x="298" y="86" font-family="'Space Grotesk', 'Inter', sans-serif" font-size="14" font-weight="400" fill="rgba(255,255,255,0.55)" letter-spacing="6">DIGITAL</text>
+      </svg>
+    </div>
+
+    <h1 class="hero-tagline">
+      Webs que <span class="grad">convierten</span>,<br>
+      entregadas esta semana
+    </h1>
+
+    <p class="hero-sub">
+      Creamos páginas web potenciadas con IA que destacan sobre toda la competencia, en cualquier nicho de mercado. Resultados reales, entrega express.
+    </p>
+
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-primary">
+        Quiero mi web ahora
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <a href="#portfolio" class="btn-secondary">Ver proyectos</a>
+    </div>
+  </div>
+
+  <div class="scroll-hint" id="scrollHint">
+    <span>scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ==================== TICKER ==================== -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span class="ticker-item">Diseño Web IA</span><span class="ticker-sep"> ◆ </span>
+    <span class="ticker-item">Entrega en 7 días</span><span class="ticker-sep"> ◆ </span>
+    <span class="ticker-item">Optimización SEO</span><span class="ticker-sep"> ◆ </span>
+    <span class="ticker-item">Webs que convierten</span><span class="ticker-sep"> ◆ </span>
+    <span class="ticker-item">Resultados reales</span><span class="ticker-sep"> ◆ </span>
+    <span class="ticker-item">UX Premium</span><span class="ticker-sep"> ◆ </span>
+    <span class="ticker-item">Diferenciación total</span><span class="ticker-sep"> ◆ </span>
+    <span class="ticker-item">Diseño Web IA</span><span class="ticker-sep"> ◆ </span>
+    <span class="ticker-item">Entrega en 7 días</span><span class="ticker-sep"> ◆ </span>
+    <span class="ticker-item">Optimización SEO</span><span class="ticker-sep"> ◆ </span>
+    <span class="ticker-item">Webs que convierten</span><span class="ticker-sep"> ◆ </span>
+    <span class="ticker-item">Resultados reales</span><span class="ticker-sep"> ◆ </span>
+    <span class="ticker-item">UX Premium</span><span class="ticker-sep"> ◆ </span>
+    <span class="ticker-item">Diferenciación total</span><span class="ticker-sep"> ◆ </span>
+  </div>
+</div>
+
+<!-- ==================== STATS ==================== -->
+<section id="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card rv">
+        <div class="stat-num"><span class="count" data-target="50">0</span>+</div>
+        <div class="stat-lbl">Proyectos entregados</div>
+      </div>
+      <div class="stat-card rv">
+        <div class="stat-num"><span class="count" data-target="7">0</span> días</div>
+        <div class="stat-lbl">Tiempo promedio de entrega</div>
+      </div>
+      <div class="stat-card rv">
+        <div class="stat-num"><span class="count" data-target="98">0</span>%</div>
+        <div class="stat-lbl">Clientes satisfechos</div>
+      </div>
+      <div class="stat-card rv">
+        <div class="stat-num">+<span class="count" data-target="35">0</span>%</div>
+        <div class="stat-lbl">Aumento en conversión</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SERVICES ==================== -->
+<section id="services">
+  <div class="container">
+    <div class="services-header rv">
+      <span class="tag">Lo que hacemos</span>
+      <h2 class="h2">Servicios que marcan<br>la <span class="accent">diferencia</span></h2>
+      <p class="lead">Cada web es única. Usamos IA para diseñar, optimizar y entregar páginas que no solo se ven bien — generan clientes reales.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="svc-card rv">
+        <span class="svc-num">01</span>
+        <div class="svc-icon">🤖</div>
+        <h3 class="svc-title">Diseño Web con IA</h3>
+        <p class="svc-desc">Diseñamos tu web desde cero usando inteligencia artificial, adaptada exactamente a tu nicho y cliente ideal. Nada de plantillas genéricas que parecen iguales a todos.</p>
+        <a href="#contact" class="svc-link">Más info →</a>
+      </div>
+
+      <div class="svc-card rv">
+        <span class="svc-num">02</span>
+        <div class="svc-icon">🎯</div>
+        <h3 class="svc-title">Optimización de Conversión</h3>
+        <p class="svc-desc">Cada elemento de tu web está estratégicamente diseñado para convertir visitantes en clientes. CRO basado en datos reales e inteligencia artificial.</p>
+        <a href="#contact" class="svc-link">Más info →</a>
+      </div>
+
+      <div class="svc-card rv">
+        <span class="svc-num">03</span>
+        <div class="svc-icon">⚡</div>
+        <h3 class="svc-title">Entrega Express</h3>
+        <p class="svc-desc">Tu web lista en tiempo récord sin sacrificar calidad. Nuestro proceso optimizado con IA nos permite entregar en días donde otras agencias tardan meses.</p>
+        <a href="#contact" class="svc-link">Más info →</a>
+      </div>
+
+      <div class="svc-card rv">
+        <span class="svc-num">04</span>
+        <div class="svc-icon">📈</div>
+        <h3 class="svc-title">SEO y Rendimiento</h3>
+        <p class="svc-desc">Webs ultrarrápidas y optimizadas para Google desde el día uno. Presencia orgánica que genera tráfico y clientes sin depender solo de publicidad pagada.</p>
+        <a href="#contact" class="svc-link">Más info →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PROCESS ==================== -->
+<section id="process">
+  <div class="container">
+    <div class="process-wrap">
+      <div class="process-header rv-l">
+        <span class="tag">Cómo trabajamos</span>
+        <h2 class="h2">De idea a web<br>en <span class="accent">7 días</span></h2>
+        <p class="lead">Un proceso ágil y transparente donde sabes exactamente qué ocurre en cada momento. Sin sorpresas.</p>
+
+        <div style="margin-top:3rem; padding:2rem; background:var(--dark3); border-radius:14px; border:1px solid rgba(196,122,48,0.12);">
+          <div style="font-size:2.5rem;font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--coffee-light);">7 días</div>
+          <div style="color:rgba(255,255,255,0.45);font-size:0.85rem;margin-top:0.3rem;">De briefing a web publicada</div>
+          <div style="margin-top:1.25rem;display:flex;gap:0.5rem;align-items:center;">
+            <div style="height:4px;flex:1;background:var(--coffee-light);border-radius:2px;"></div>
+            <div style="height:4px;flex:1;background:var(--coffee-mid);border-radius:2px;opacity:0.6;"></div>
+            <div style="height:4px;flex:1;background:var(--coffee);border-radius:2px;opacity:0.35;"></div>
+            <div style="height:4px;flex:1;background:var(--coffee-deep);border-radius:2px;opacity:0.2;"></div>
+          </div>
+          <div style="margin-top:0.75rem;font-size:0.75rem;color:rgba(255,255,255,0.3);">Diseño · Desarrollo · Testing · Lanzamiento</div>
+        </div>
+      </div>
+
+      <div class="process-timeline">
+        <div class="process-line"></div>
+
+        <div class="step rv">
+          <div class="step-dot">01</div>
+          <div class="step-day">Día 1</div>
+          <h3 class="step-title">Briefing & Estrategia</h3>
+          <p class="step-desc">Analizamos tu negocio, tu competencia y tu cliente ideal. Antes de diseñar una sola pantalla, definimos la estrategia completa de tu web.</p>
+        </div>
+
+        <div class="step rv">
+          <div class="step-dot">02</div>
+          <div class="step-day">Día 2 – 3</div>
+          <h3 class="step-title">Diseño con IA</h3>
+          <p class="step-desc">Nuestras herramientas de IA generan el diseño óptimo para tu nicho. Tú apruebas el concepto antes de que empecemos a construir.</p>
+        </div>
+
+        <div class="step rv">
+          <div class="step-dot">03</div>
+          <div class="step-day">Día 3 – 6</div>
+          <h3 class="step-title">Desarrollo & Optimización</h3>
+          <p class="step-desc">Desarrollamos con las mejores prácticas: velocidad de carga, SEO técnico, seguridad y experiencia de usuario. Todo revisado con IA para máximos resultados.</p>
+        </div>
+
+        <div class="step rv">
+          <div class="step-dot">04</div>
+          <div class="step-day">Día 7</div>
+          <h3 class="step-title">Entrega & Resultados</h3>
+          <p class="step-desc">Lanzamos tu web y te entregamos el acceso completo. Hacemos seguimiento de las métricas para garantizar que cumple sus objetivos desde el primer día.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== WHY ==================== -->
+<section id="why">
+  <div class="container">
+    <div class="why-grid">
+      <div>
+        <span class="tag rv">Por qué elegirnos</span>
+        <h2 class="h2 rv">La agencia que trabaja<br>a tu <span class="accent">velocidad</span></h2>
+        <p class="lead rv">No somos una agencia tradicional. Somos un equipo ágil potenciado por IA que entrega resultados antes de que la competencia acabe el briefing.</p>
+
+        <div class="why-features">
+          <div class="why-feat rv">
+            <div class="why-feat-icon">🚀</div>
+            <div>
+              <div class="why-feat-title">Velocidad sin precedentes</div>
+              <div class="why-feat-desc">Entregamos en 7 días lo que otras agencias tardan 2 meses. Nuestro workflow con IA multiplica la eficiencia sin sacrificar calidad.</div>
+            </div>
+          </div>
+
+          <div class="why-feat rv">
+            <div class="why-feat-icon">🧠</div>
+            <div>
+              <div class="why-feat-title">IA en todo el proceso</div>
+              <div class="why-feat-desc">Desde el copy hasta el diseño UX, usamos IA para optimizar cada decisión. Tu web no es genérica — está construida con datos.</div>
+            </div>
+          </div>
+
+          <div class="why-feat rv">
+            <div class="why-feat-icon">🏆</div>
+            <div>
+              <div class="why-feat-title">Diferenciación real</div>
+              <div class="why-feat-desc">Nos especializamos en hacer que tu negocio destaque sobre toda la competencia, en cualquier nicho de mercado.</div>
+            </div>
+          </div>
+
+          <div class="why-feat rv">
+            <div class="why-feat-icon">📊</div>
+            <div>
+              <div class="why-feat-title">Resultados medibles</div>
+              <div class="why-feat-desc">No entregamos diseño bonito. Entregamos webs que consiguen clientes, con métricas reales que puedes ver desde el día uno.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="why-visual">
+        <!-- Floating chips -->
+        <div class="vis-chip rv-r" style="top:8%;left:0;">
+          <div class="vis-chip-metric">7 días</div>
+          <div class="vis-chip-label">Tiempo de entrega</div>
+        </div>
+
+        <div class="vis-center rv">
+          <div class="vis-center-icon">⚡</div>
+          <div class="vis-metric">+35%</div>
+          <div class="vis-label">Aumento promedio<br>en conversión</div>
+        </div>
+
+        <div class="vis-chip rv-r" style="bottom:18%;right:0;">
+          <div class="vis-chip-metric">98%</div>
+          <div class="vis-chip-label">Satisfacción clientes</div>
+        </div>
+
+        <div class="vis-chip rv-l" style="top:22%;right:4%;">
+          <div class="vis-chip-metric">IA</div>
+          <div class="vis-chip-label">Powered by</div>
+        </div>
+
+        <div class="vis-chip rv-r" style="bottom:5%;left:8%;">
+          <div class="vis-chip-metric">50+</div>
+          <div class="vis-chip-label">Proyectos</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PORTFOLIO ==================== -->
+<section id="portfolio">
+  <div class="container">
+    <div class="port-header rv">
+      <span class="tag">Proyectos</span>
+      <h2 class="h2">Webs que <span class="accent">funcionan</span></h2>
+      <p class="lead">Trabajamos con cualquier nicho de mercado. Cada proyecto es una historia de crecimiento real.</p>
+    </div>
+
+    <div class="port-grid">
+      <div class="port-card rv">
+        <div class="bg"></div>
+        <div class="port-emoji">🍽️</div>
+        <div class="port-info">
+          <div class="port-niche">Restaurantes & Gastronomía</div>
+          <div class="port-name">Web de reservas con menú digital IA</div>
+        </div>
+      </div>
+
+      <div class="port-card rv">
+        <div class="bg"></div>
+        <div class="port-emoji">👗</div>
+        <div class="port-info">
+          <div class="port-niche">E-commerce & Moda</div>
+          <div class="port-name">Tienda online con recomendación IA</div>
+        </div>
+      </div>
+
+      <div class="port-card rv">
+        <div class="bg"></div>
+        <div class="port-emoji">💼</div>
+        <div class="port-info">
+          <div class="port-niche">Consultoría & Servicios</div>
+          <div class="port-name">Landing de captación de leads premium</div>
+        </div>
+      </div>
+
+      <div class="port-card rv">
+        <div class="bg"></div>
+        <div class="port-emoji">🏠</div>
+        <div class="port-info">
+          <div class="port-niche">Inmobiliaria & Real Estate</div>
+          <div class="port-name">Portal de propiedades con buscador IA</div>
+        </div>
+      </div>
+
+      <div class="port-card rv">
+        <div class="bg"></div>
+        <div class="port-emoji">🏋️</div>
+        <div class="port-info">
+          <div class="port-niche">Salud & Bienestar</div>
+          <div class="port-name">Web de clínica con citas online</div>
+        </div>
+      </div>
+
+      <div class="port-card rv">
+        <div class="bg"></div>
+        <div class="port-emoji">💡</div>
+        <div class="port-info">
+          <div class="port-niche">Tecnología & SaaS</div>
+          <div class="port-name">Landing de producto con demo IA</div>
+        </div>
+      </div>
+    </div>
+
+    <p class="port-note">📸 Añade tus proyectos reales en <code>assets/portfolio/</code></p>
+  </div>
+</section>
+
+<!-- ==================== TESTIMONIALS ==================== -->
+<section id="testimonials">
+  <div class="container">
+    <div class="test-header rv">
+      <span class="tag">Lo que dicen nuestros clientes</span>
+      <h2 class="h2">Resultados que <span class="accent">hablan</span></h2>
+    </div>
+
+    <div class="test-grid">
+      <div class="test-card rv">
+        <div class="test-quote">"</div>
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"Klyma transformó nuestra presencia digital en tiempo récord. En menos de una semana teníamos una web profesional que ya genera reservas todas las semanas. El resultado superó todas nuestras expectativas."</p>
+        <div class="test-author">
+          <div class="test-avatar">CM</div>
+          <div>
+            <div class="test-name">Carlos Mendoza</div>
+            <div class="test-role">CEO · TechSolutions SpA</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="test-card rv">
+        <div class="test-quote">"</div>
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"Llevábamos meses buscando una agencia que entendiera nuestro negocio de moda. Klyma lo hizo en un día. La web que nos crearon aumentó nuestras ventas online un 40% el primer mes."</p>
+        <div class="test-author">
+          <div class="test-avatar">MG</div>
+          <div>
+            <div class="test-name">María González</div>
+            <div class="test-role">Directora de Marketing · Fashion Hub</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="test-card rv">
+        <div class="test-quote">"</div>
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"La página que nos crearon duplicó las reservas de nuestro restaurante en el primer mes. El proceso fue increíblemente rápido y el resultado es exactamente lo que necesitábamos para diferenciarnos."</p>
+        <div class="test-author">
+          <div class="test-avatar">RS</div>
+          <div>
+            <div class="test-name">Roberto Silva</div>
+            <div class="test-role">Fundador · Restaurante FoodPro</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="test-card rv">
+        <div class="test-quote">"</div>
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"Contraté a Klyma con escepticismo sobre el tiempo de entrega. Me equivoqué. En 6 días tenía una web profesional posicionando en Google y capturando leads. Lo recomiendo al 100%."</p>
+        <div class="test-author">
+          <div class="test-avatar">AF</div>
+          <div>
+            <div class="test-name">Ana Fernández</div>
+            <div class="test-role">CEO · ConsultPro Latinoamérica</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CTA ==================== -->
+<section id="cta">
+  <div class="cta-glow"></div>
+  <div class="container">
+    <div class="rv" style="position:relative;z-index:1;">
+      <span class="tag">¿Listo para crecer?</span>
+      <h2 class="h2" style="font-size:clamp(2.8rem,6vw,5rem);max-width:700px;margin:0 auto 1.5rem;">Tu competencia ya<br>está en <span class="accent">acción</span></h2>
+      <p class="lead" style="margin:0 auto 3rem;text-align:center;">Cada día sin una web optimizada es un cliente que se va a la competencia.<br>Empieza hoy y ten tu web lista esta semana.</p>
+      <a href="#contact" class="btn-primary" style="font-size:1.05rem;padding:1.1rem 2.75rem;">
+        Quiero mi web ahora
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="none">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <div class="cta-email">
+        O escríbenos a <a href="mailto:klymadigital@gmail.com">klymadigital@gmail.com</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CONTACT ==================== -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <span class="tag rv">Contacto</span>
+        <h2 class="h2 rv" style="font-size:2.6rem;">Hablemos de<br>tu <span class="accent">proyecto</span></h2>
+        <p class="lead rv" style="margin-bottom:3rem;">Cuéntanos sobre tu negocio y te decimos cómo podemos transformar tu presencia digital esta misma semana.</p>
+
+        <div class="contact-detail rv">
+          <div class="contact-icon">📧</div>
+          <div>
+            <div class="contact-lbl">Email</div>
+            <div class="contact-val"><a href="mailto:klymadigital@gmail.com">klymadigital@gmail.com</a></div>
+          </div>
+        </div>
+
+        <div class="contact-detail rv">
+          <div class="contact-icon">⚡</div>
+          <div>
+            <div class="contact-lbl">Tiempo de respuesta</div>
+            <div class="contact-val">Menos de 24 horas</div>
+          </div>
+        </div>
+
+        <div class="contact-detail rv">
+          <div class="contact-icon">🌎</div>
+          <div>
+            <div class="contact-lbl">Trabajamos con</div>
+            <div class="contact-val">Toda Latinoamérica y España</div>
+          </div>
+        </div>
+
+        <div class="contact-detail rv">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <div class="contact-lbl">Entrega garantizada</div>
+            <div class="contact-val">Tu web en 7 días o menos</div>
+          </div>
+        </div>
+      </div>
+
+      <form class="form rv" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nombre *</label>
+            <input type="text" placeholder="Tu nombre completo" required>
+          </div>
+          <div class="form-group">
+            <label>Empresa</label>
+            <input type="text" placeholder="Nombre de tu empresa">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email *</label>
+            <input type="email" placeholder="tu@email.com" required>
+          </div>
+          <div class="form-group">
+            <label>WhatsApp / Teléfono</label>
+            <input type="tel" placeholder="+56 9 xxxx xxxx">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>¿Qué necesitas?</label>
+          <select>
+            <option value="" disabled selected>Selecciona un servicio</option>
+            <option>Web nueva desde cero</option>
+            <option>Rediseño de web existente</option>
+            <option>Landing page de conversión</option>
+            <option>E-commerce / Tienda online</option>
+            <option>Optimización SEO</option>
+            <option>Otro</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Cuéntanos sobre tu negocio</label>
+          <textarea placeholder="¿A qué se dedica tu empresa? ¿Cuáles son tus objetivos? ¿Tienes alguna referencia que te guste?"></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">
+          Enviar solicitud →
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <a href="#hero" class="foot-logo">
+        <span class="foot-klyma">KLYMA</span>
+        <span class="foot-digital"> DIGITAL</span>
+      </a>
+
+      <ul class="footer-links">
+        <li><a href="#services">Servicios</a></li>
+        <li><a href="#process">Proceso</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#testimonials">Testimonios</a></li>
+        <li><a href="#contact">Contacto</a></li>
+      </ul>
+
+      <div class="footer-copy">© 2025 Klyma Digital. Todos los derechos reservados.</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ==================== JS ==================== -->
+<script>
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* ── Custom cursor ── */
+  const cursor = document.getElementById('cursor');
+  const follower = document.getElementById('cursor-follower');
+  let mx = 0, my = 0, fx = 0, fy = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top  = my + 'px';
+  });
+
+  function animateCursor() {
+    fx += (mx - fx) * 0.1;
+    fy += (my - fy) * 0.1;
+    follower.style.left = fx + 'px';
+    follower.style.top  = fy + 'px';
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+
+  document.querySelectorAll('a, button, .svc-card, .test-card, .port-card').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'translate(-50%,-50%) scale(1.8)';
+      follower.style.transform = 'translate(-50%,-50%) scale(1.4)';
+      follower.style.borderColor = 'rgba(196,122,48,0.6)';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+      follower.style.transform = 'translate(-50%,-50%) scale(1)';
+      follower.style.borderColor = 'rgba(196,122,48,0.4)';
+    });
+  });
+
+  /* ── Navbar scroll ── */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  /* ── Hero canvas — neural network particles ── */
+  const canvas = document.getElementById('hero-canvas');
+  const ctx = canvas.getContext('2d');
+
+  function resize() {
+    canvas.width  = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const PARTICLE_COUNT = 90;
+  const CONNECT_DIST   = 140;
+  const C = '196,122,48';
+
+  class Particle {
+    constructor() { this.init(); }
+    init() {
+      this.x  = Math.random() * canvas.width;
+      this.y  = Math.random() * canvas.height;
+      this.vx = (Math.random() - 0.5) * 0.5;
+      this.vy = (Math.random() - 0.5) * 0.5;
+      this.r  = Math.random() * 1.8 + 0.8;
+      this.a  = Math.random() * 0.45 + 0.1;
+    }
+    update() {
+      this.x += this.vx;
+      this.y += this.vy;
+      if (this.x < 0 || this.x > canvas.width)  this.vx *= -1;
+      if (this.y < 0 || this.y > canvas.height)  this.vy *= -1;
+    }
+    draw() {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${C},${this.a})`;
+      ctx.fill();
+    }
+  }
+
+  const pts = Array.from({ length: PARTICLE_COUNT }, () => new Particle());
+
+  function frame() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pts.forEach(p => { p.update(); p.draw(); });
+    for (let i = 0; i < pts.length; i++) {
+      for (let j = i + 1; j < pts.length; j++) {
+        const dx = pts[i].x - pts[j].x;
+        const dy = pts[i].y - pts[j].y;
+        const d  = Math.sqrt(dx * dx + dy * dy);
+        if (d < CONNECT_DIST) {
+          ctx.beginPath();
+          ctx.moveTo(pts[i].x, pts[i].y);
+          ctx.lineTo(pts[j].x, pts[j].y);
+          ctx.strokeStyle = `rgba(${C},${(1 - d / CONNECT_DIST) * 0.25})`;
+          ctx.lineWidth = 0.6;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  frame();
+
+  /* ── Hero entrance animations ── */
+  const tl = gsap.timeline({ delay: 0.2 });
+  tl.to('.hero-badge',   { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' })
+    .to('.hero-logo',    { opacity: 1, scale: 1, duration: 0.9, ease: 'power3.out' }, '-=0.4')
+    .to('.hero-tagline', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, '-=0.5')
+    .to('.hero-sub',     { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, '-=0.4')
+    .to('.hero-ctas',    { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, '-=0.4')
+    .to('#scrollHint',   { opacity: 1, duration: 0.6 }, '-=0.2');
+
+  /* ── Scroll reveal ── */
+  document.querySelectorAll('.rv').forEach(el => {
+    gsap.to(el, {
+      opacity: 1, y: 0, duration: 0.85, ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' }
+    });
+  });
+  document.querySelectorAll('.rv-l').forEach(el => {
+    gsap.to(el, {
+      opacity: 1, x: 0, duration: 0.85, ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' }
+    });
+  });
+  document.querySelectorAll('.rv-r').forEach(el => {
+    gsap.to(el, {
+      opacity: 1, x: 0, duration: 0.85, ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' }
+    });
+  });
+
+  /* ── Counter animation ── */
+  function countUp(el, target, duration) {
+    const start = performance.now();
+    (function tick(now) {
+      const p = Math.min((now - start) / duration, 1);
+      const e = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(e * target);
+      if (p < 1) requestAnimationFrame(tick);
+    })(performance.now());
+  }
+
+  document.querySelectorAll('.count').forEach(el => {
+    let done = false;
+    ScrollTrigger.create({
+      trigger: el, start: 'top 82%',
+      onEnter: () => { if (!done) { done = true; countUp(el, +el.dataset.target, 2200); } }
+    });
+  });
+
+  /* ── Floating cards in why section ── */
+  const chips = document.querySelectorAll('.vis-chip');
+  chips.forEach((c, i) => {
+    gsap.to(c, {
+      y: (i % 2 === 0 ? -12 : 12),
+      duration: 3 + i * 0.4,
+      repeat: -1, yoyo: true,
+      ease: 'sine.inOut',
+      delay: i * 0.5
+    });
+  });
+  gsap.to('.vis-center', {
+    y: 8, duration: 4, repeat: -1, yoyo: true, ease: 'sine.inOut'
+  });
+
+  /* ── Smooth anchor scroll ── */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) t.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  /* ── Form submit ── */
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    btn.textContent = '✓ Mensaje enviado — te respondemos en menos de 24h';
+    btn.style.background = '#2a7a2a';
+    btn.disabled = true;
+  }
+</script>
+</body>
+</html>
